@@ -1,0 +1,57 @@
+/* Design a C program for a menu-driven calculator with basic operations (Addition, Subtraction,
+Multiplication, Division, and Modulus). Implement the calculator using a switch statement to
+select operations based on user input. */
+
+#include <stdio.h>
+
+int main()
+{
+    int choice, a, b;
+
+    printf("===== CALCULATOR =====\n");
+    printf("1. Addition\n");
+    printf("2. Subtraction\n");
+    printf("3. Multiplication\n");
+    printf("4. Division\n");
+    printf("5. Modulus\n");
+
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    switch(choice)
+    {
+        case 1:
+            printf("Addition = %d", a + b);
+            break;
+
+        case 2:
+            printf("Subtraction = %d", a - b);
+            break;
+
+        case 3:
+            printf("Multiplication = %d", a * b);
+            break;
+
+        case 4:
+            if(b != 0)
+                printf("Division = %.2f", (float)a / b);
+            else
+                printf("Division by zero is not possible");
+            break;
+
+        case 5:
+            if(b != 0)
+                printf("Modulus = %d", a % b);
+            else
+                printf("Modulus by zero is not possible");
+            break;
+
+        default:
+            printf("Invalid choice");
+    }
+
+    return 0;
+}
